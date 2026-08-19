@@ -1,0 +1,42 @@
+import os
+
+class SecureControlAgent:
+    def __init__(self):
+        # كلمة السر السيادية المدمجة للتحقق
+        self.master_password = "2007.04.06 p404214"
+        self.is_authorized = False
+        
+        # محاكاة لبيانات المالك (الرقم الافتراضي)
+        self.authorized_phone = "+201xxxxxxxxx" 
+
+    def verify_and_execute(self, sender_phone: str, incoming_message: str):
+        """
+        نموذج تعليمي لكيفية فحص الصلاحيات ورفض الغرباء برمجياً.
+        """
+        # جدار الحماية الأول: فحص رقم المرسل
+        if sender_phone != self.authorized_phone:
+            return "⚠️ تنبيه أمني: تم رفض الأمر تلقائياً. الرقم غير مصرح له بالوصول."
+
+        # جدار الحماية الثاني: فحص كلمة السر في مرحلة الإقلاع
+        if not self.is_authorized:
+            if incoming_message.strip() == self.master_password:
+                self.is_authorized = True
+                return "🐙 تم تأكيد الهوية بنجاح. النظام مستعد لتلقي أوامرك الطبيعية الآن."
+            else:
+                return "❌ كلمة السر غير صحيحة. يرفض النظام الاستجابة."
+
+        # مرحلة تنفيذ الأوامر الآمنة بعد التفعيل
+        return f"🔄 جاري معالجة أمرك بأمان: '{incoming_message}'"
+
+# --- محاكاة حية لتشغيل الفحص البرمجي ---
+if __name__ == "__main__":
+    agent = SecureControlAgent()
+    
+    # محاكاة 1: شخص غريب يحاول إرسال أمر
+    print(agent.verify_and_execute("+123456789", "تحديث النظام"))
+    
+    # محاكاة 2: المالك يرسل كلمة السر الصحيحة لتفعيل النظام
+    print(agent.verify_and_execute("+201xxxxxxxxx", "2007.04.06 p404214"))
+    
+    # محاكاة 3: المالك يرسل أمراً طبيعياً بعد التفعيل
+    print(agent.verify_and_execute("+201xxxxxxxxx", "قم بتحليل كود الحماية الخاص بي"))
